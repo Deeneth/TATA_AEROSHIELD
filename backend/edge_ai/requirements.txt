@@ -1,0 +1,12 @@
+torch
+scikit-learn
+xgboost
+onnx
+onnxruntime
+pandas
+numpy
+fastapi
+uvicorn
+streamlit
+matplotlib
+joblib

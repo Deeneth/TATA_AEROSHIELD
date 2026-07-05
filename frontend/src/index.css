@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ── Light theme tokens (default) ── */
+:root {
+  --t-bg-page    : #f3f4f6;
+  --t-bg-card    : #ffffff;
+  --t-bg-sidebar : #ffffff;
+  --t-bg-sub     : #f9fafb;
+  --t-bg-hover   : #f3f4f6;
+  --t-border     : #e5e7eb;
+  --t-separator  : #f3f4f6;
+  --t-text-1     : #111827;
+  --t-text-2     : #374151;
+  --t-text-3     : #6b7280;
+  --t-text-4     : #9ca3af;
+  --t-chart-grid : #e5e7eb;
+  --t-chart-tick : #9ca3af;
+  --t-scrollbar  : #d1d5db;
+  /* sidebar nav */
+  --t-nav-text       : #374151;
+  --t-nav-hover-bg   : #f3f4f6;
+  --t-nav-active-bg  : #f59e0b;
+  --t-nav-active-txt : #000000;
+  --t-nav-active-bdr : #d97706;
+  /* brand logo bg */
+  --t-brand-bg : #111827;
+}
+
+/* ── Dark theme tokens ── */
+[data-theme="dark"] {
+  --t-bg-page    : #030712;
+  --t-bg-card    : #111827;
+  --t-bg-sidebar : #0f1117;
+  --t-bg-sub     : #1f2937;
+  --t-bg-hover   : #1f2937;
+  --t-border     : rgba(255,255,255,0.07);
+  --t-separator  : rgba(255,255,255,0.04);
+  --t-text-1     : #f9fafb;
+  --t-text-2     : #d1d5db;
+  --t-text-3     : #9ca3af;
+  --t-text-4     : #4b5563;
+  --t-chart-grid : #1f2937;
+  --t-chart-tick : #4b5563;
+  --t-scrollbar  : #374151;
+  /* sidebar nav */
+  --t-nav-text       : #9ca3af;
+  --t-nav-hover-bg   : rgba(255,255,255,0.05);
+  --t-nav-active-bg  : rgba(99,102,241,0.2);
+  --t-nav-active-txt : #ffffff;
+  --t-nav-active-bdr : #6366f1;
+  /* brand logo bg */
+  --t-brand-bg : #1f2937;
+}
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    background-color: var(--t-bg-page);
+    color: var(--t-text-1);
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--t-bg-page); }
+  ::-webkit-scrollbar-thumb { background: var(--t-scrollbar); border-radius: 4px; }
+}
+
+/* ── Sidebar nav item — CSS-driven hover & active ── */
+.t-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+  color: var(--t-nav-text);
+  border-left: 3px solid transparent;
+}
+.t-nav-item:hover {
+  background: var(--t-nav-hover-bg);
+  color: var(--t-text-1);
+}
+.t-nav-item.active {
+  background: var(--t-nav-active-bg);
+  color: var(--t-nav-active-txt);
+  border-left-color: var(--t-nav-active-bdr);
+}
+
+/* ── Smooth transition on all themed elements ── */
+aside, header, main, section, div {
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
